@@ -1,44 +1,24 @@
-# LUXARA Evidencija
+# LUXARA Evidencija v2
 
-Mobilna aplikacija za evidenciju pergola i stakala sa cash flow pregledom.
+Mobilna aplikacija za evidenciju projekata pergola i stakala.
+
+## Novo u v2
+- **Više stavki po projektu** — jedan dogovor može imati 2, 3, 4+ pergola/stakala
+- **Rok isporuke** — uneseš broj dana ili datum, automatski progress bar
+- **Upozorenja** — crveno kad istekne rok, narandžasto kad se bliži
+- **Cash flow** sa brojačem prekoračenih rokova
 
 ## Instalacija na GitHub Pages
 
-### 1. Napravi GitHub repo
-- Idi na github.com → **New repository**
-- Ime: `evidencija` (ili šta hoćeš)
-- Public repo
-- **Create repository**
+1. GitHub → **New repository** → ime `evidencija` → Public → Create
+2. Klikni **uploading an existing file** → prevuci `index.html`, `manifest.json`, `sw.js`
+3. **Settings → Pages** → Branch: main → Save
+4. Link: `https://TVOJ-USERNAME.github.io/evidencija/`
 
-### 2. Upload fajlove
-- Klikni **uploading an existing file**
-- Prevuci sva 3 fajla: `index.html`, `manifest.json`, `sw.js`
-- Klikni **Commit changes**
+## Na telefonu
 
-### 3. Uključi GitHub Pages
-- Idi u **Settings** → **Pages**
-- Source: **Deploy from a branch**
-- Branch: **main**, folder: **/ (root)**
-- Klikni **Save**
-- Za 1-2 minuta sajt je živ na: `https://TVOJ-USERNAME.github.io/evidencija/`
+Otvori link → Chrome meni ⋮ → "Dodaj na početni ekran"
 
-### 4. Instaliraj na telefon
-- Otvori link u Chrome-u na telefonu
-- Tapni ⋮ meni → **Add to Home Screen** (ili **Dodaj na početni ekran**)
-- Aplikacija se otvara kao full screen, bez browser bara
+## Backup
 
-## Korišćenje
-
-- **Kartice** — brzi pregled, tapni za editovanje
-- **Tabela** — kompaktan tabelarni pregled
-- **+ Novi** — dodaj novu stavku
-- **Cash Flow** — automatski obračun na dnu
-- **Export CSV** — izvezi za Excel
-- **Backup JSON** — sačuvaj kopiju podataka
-- **Import JSON** — vrati podatke iz backup-a
-
-## Napomene
-
-- Podaci se čuvaju u localStorage browsera na telefonu
-- Radi OFFLINE nakon prvog otvaranja
-- Redovno pravi backup (Export JSON) za svaki slučaj
+Redovno koristi **💾 Backup** dugme za export podataka u JSON.

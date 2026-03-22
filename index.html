@@ -8,18 +8,18 @@
 <meta name="theme-color" content="#0f1419">
 <title>LUXARA Evidencija</title>
 <link rel="manifest" href="manifest.json">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect rx='20' width='100' height='100' fill='%230f1419'/><text x='50' y='68' text-anchor='middle' fill='%233b82f6' font-size='50' font-family='sans-serif' font-weight='bold'>L</text></svg>">
-<link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect rx='20' width='100' height='100' fill='%230f1419'/><text x='50' y='68' text-anchor='middle' fill='%233b82f6' font-size='50' font-family='sans-serif' font-weight='bold'>L</text></svg>">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="192x192" href="icon-192.png">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{--bg:#0f1419;--bg2:#1a1f2e;--bg3:#334155;--border:#1e293b;--text:#e2e8f0;--text2:#94a3b8;--text3:#64748b;--blue:#3b82f6;--green:#22c55e;--amber:#f59e0b;--red:#ef4444;--purple:#8b5cf6;--orange:#f97316}
-body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
+body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;min-height:100dvh;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
 input,select,textarea,button{font-family:inherit}
 input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--bg3);border-radius:8px;background:var(--bg);color:var(--text);font-size:15px}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue)}
 select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%2394a3b8'%3E%3Cpath d='M6 8L1 3h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
 
-.header{background:linear-gradient(135deg,var(--bg2),var(--bg));border-bottom:1px solid var(--border);padding:12px 16px;position:sticky;top:0;z-index:50;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.header{background:linear-gradient(135deg,var(--bg2),var(--bg));border-bottom:1px solid var(--border);padding:12px 16px;position:sticky;top:0;z-index:50}
 .tabs{display:flex;gap:8px;margin-bottom:10px}
 .tab{flex:1;padding:8px 0;border:1px solid var(--bg3);border-radius:8px;background:transparent;color:var(--text3);font-weight:700;font-size:13px;cursor:pointer;letter-spacing:1px;text-transform:uppercase;transition:all .2s}
 .tab.active{border-color:var(--blue);background:#1e3a5f;color:#60a5fa}
@@ -27,19 +27,25 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
 .nav-btn{padding:5px 12px;border:none;border-radius:6px;background:transparent;color:var(--text3);font-size:11px;cursor:pointer;letter-spacing:.5px;transition:all .2s}
 .nav-btn.active{background:var(--bg3);color:var(--text)}
 .btn-add{padding:5px 16px;border:none;border-radius:6px;background:#2563eb;color:#fff;font-size:12px;font-weight:700;cursor:pointer;letter-spacing:.5px;margin-left:auto}
-
 .content{padding:12px 12px 100px}
 
 /* Cards */
 .card{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:8px;cursor:pointer;transition:border-color .2s}
 .card:active{border-color:var(--bg3);background:#1e2536}
-.card-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4px}
 .card-title{font-size:14px;font-weight:700;color:#f1f5f9}
 .card-sub{font-size:11px;color:var(--text3)}
-.card-tags{display:flex;gap:8px;font-size:11px;color:var(--text2);margin-bottom:6px;flex-wrap:wrap}
-.card-tag{background:var(--bg3);padding:1px 6px;border-radius:3px;font-size:10px}
-.card-fin{display:flex;gap:16px;font-size:11px}
+.card-items{font-size:11px;color:var(--text2);margin:6px 0;display:flex;flex-direction:column;gap:3px}
+.card-item-line{display:flex;align-items:center;gap:6px}
+.card-tag{background:var(--bg3);padding:1px 6px;border-radius:3px;font-size:10px;display:inline-block}
+.card-fin{display:flex;gap:14px;font-size:11px;margin-top:6px}
 .card-fin span{color:var(--text3)}
+
+/* Progress bar */
+.progress-wrap{margin-top:8px}
+.progress-label{display:flex;justify-content:space-between;font-size:10px;margin-bottom:3px}
+.progress-bar{height:4px;border-radius:2px;background:var(--bg3);overflow:hidden}
+.progress-fill{height:100%;border-radius:2px;transition:width .3s}
 
 /* Badge */
 .badge{display:inline-block;padding:2px 8px;border-radius:4px;font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase}
@@ -61,9 +67,18 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
 .status-btn{padding:6px 12px;border:1px solid var(--bg3);border-radius:6px;background:transparent;color:var(--text3);font-size:11px;cursor:pointer;transition:all .15s}
 .status-btn.active{font-weight:700}
 
+/* Sub-items */
+.sub-item{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:10px 12px;margin-bottom:8px;position:relative}
+.sub-item-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.sub-item-num{font-size:11px;font-weight:700;color:var(--blue)}
+.sub-item-del{background:none;border:none;color:var(--text3);font-size:16px;cursor:pointer;padding:2px 6px;border-radius:4px;width:auto}
+.sub-item-del:active{color:var(--red);background:#7f1d1d33}
+.btn-add-item{width:100%;padding:10px;border:1px dashed var(--bg3);border-radius:8px;background:transparent;color:var(--text3);font-size:12px;cursor:pointer;margin-top:4px;transition:all .2s}
+.btn-add-item:active{border-color:var(--blue);color:var(--blue)}
+
 /* Table */
 .table-wrap{overflow-x:auto;border-radius:8px;border:1px solid var(--border);-webkit-overflow-scrolling:touch}
-.table-wrap table{border-collapse:collapse;width:100%;min-width:700px}
+.table-wrap table{border-collapse:collapse;width:100%;min-width:800px}
 .table-wrap th{padding:6px 8px;font-size:9px;color:var(--text2);text-align:left;font-weight:700;letter-spacing:.5px;text-transform:uppercase;border-bottom:2px solid var(--bg3);white-space:nowrap;position:sticky;top:0;background:var(--bg);z-index:2}
 .table-wrap td{padding:6px 8px;font-size:11px;border-bottom:1px solid var(--border);white-space:nowrap}
 .table-wrap tr:nth-child(even){background:var(--bg2)}
@@ -73,367 +88,368 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
 .cashflow{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin-top:16px}
 .cashflow-title{font-size:11px;color:var(--blue);font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px}
 .cashflow-row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border)}
-.cashflow-stats{display:flex;gap:16px;margin-top:10px;font-size:11px}
+.cashflow-stats{display:flex;gap:16px;margin-top:10px;font-size:11px;flex-wrap:wrap}
 
-/* Export */
+/* Deadline alerts */
+.deadline-alert{display:flex;align-items:center;gap:6px;padding:8px 12px;border-radius:8px;font-size:11px;font-weight:600;margin-top:8px}
+.deadline-ok{background:#22c55e15;color:var(--green);border:1px solid #22c55e33}
+.deadline-warn{background:#f59e0b15;color:var(--amber);border:1px solid #f59e0b33}
+.deadline-danger{background:#ef444415;color:var(--red);border:1px solid #ef444433}
+
 .export-bar{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
 .btn-export{padding:6px 12px;border:1px solid var(--bg3);border-radius:6px;background:transparent;color:var(--text2);font-size:11px;cursor:pointer}
-
 .empty{text-align:center;padding:40px;color:var(--text3)}
 </style>
 </head>
 <body>
-
 <div id="app"></div>
-
 <script>
-// ─── DATA ───
-const STORAGE_KEY = 'luxara-evidencija-v1';
-const MODELS_P = ['PVC', 'Bioklimatska'];
-const MODELS_S = ['Klizni', 'Harmonika', 'Fiksno'];
-const GLASS = ['Kaljeno', 'Lamistal', 'Duplo', 'Triplo'];
-const STATUSES = ['Ponuda', 'Ugovor', 'U izradi', 'Montaža', 'Završeno'];
-const STATUS_CLASS = {'Ponuda':'ponuda','Ugovor':'ugovor','U izradi':'uizradi','Montaža':'montaza','Završeno':'zavrseno'};
-const STATUS_COLOR = {'Ponuda':'var(--amber)','Ugovor':'var(--purple)','U izradi':'var(--blue)','Montaža':'var(--orange)','Završeno':'var(--green)'};
+const STORAGE_KEY='luxara-evidencija-v2';
+const MODELS_P=['PVC','Bioklimatska'];
+const MODELS_S=['Klizni','Harmonika','Fiksno'];
+const GLASS=['Kaljeno','Lamistal','Duplo','Triplo'];
+const STATUSES=['Ponuda','Ugovor','U izradi','Montaža','Završeno'];
+const STATUS_CLASS={'Ponuda':'ponuda','Ugovor':'ugovor','U izradi':'uizradi','Montaža':'montaza','Završeno':'zavrseno'};
+const STATUS_COLOR={'Ponuda':'var(--amber)','Ugovor':'var(--purple)','U izradi':'var(--blue)','Montaža':'var(--orange)','Završeno':'var(--green)'};
 
-let state = { tab: 'pergole', view: 'list', editId: null, data: { pergole: [], stakla: [] }};
+let S={tab:'pergole',view:'list',editId:null,data:{pergole:[],stakla:[]}};
+const num=v=>{const n=parseFloat(v);return isNaN(n)?0:n};
+const fmt=v=>(v||0).toLocaleString('sr-RS',{minimumFractionDigits:0,maximumFractionDigits:0})+' €';
+const fmtD=d=>d?new Date(d+'T00:00:00').toLocaleDateString('sr-RS'):'—';
+const items=()=>S.data[S.tab]||[];
+const today=()=>{const d=new Date();return d.toISOString().slice(0,10)};
 
-function load() {
-  try { const d = localStorage.getItem(STORAGE_KEY); if (d) state.data = JSON.parse(d); } catch(e) {}
-}
-function save() {
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.data)); } catch(e) {}
-}
+function load(){try{const d=localStorage.getItem(STORAGE_KEY);if(d){S.data=JSON.parse(d);}}catch(e){}}
+function save(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(S.data))}catch(e){}}
 
-function newPergola() {
-  return { id: Date.now(), lokacija:'', klijent:'', datum:'', model:'', sirina:'', dubina:'', zadnja:'', prednja:'', cerada:'', ugovoreno:'', avans:'', datumAvansa:'', status:'Ponuda', napomena:'' };
-}
-function newStaklo() {
-  return { id: Date.now(), lokacija:'', klijent:'', datum:'', model:'', sirina:'', visina:'', vrstaStakla:'', ugovoreno:'', avans:'', datumAvansa:'', status:'Ponuda', napomena:'' };
-}
-
-const num = v => { const n = parseFloat(v); return isNaN(n) ? 0 : n; };
-const fmt = v => (v||0).toLocaleString('sr-RS',{minimumFractionDigits:0,maximumFractionDigits:0})+' €';
-const fmtDate = d => d ? new Date(d+'T00:00:00').toLocaleDateString('sr-RS') : '—';
-const items = () => state.data[state.tab] || [];
-
-// ─── RENDER ───
-function render() {
-  const app = document.getElementById('app');
-  app.innerHTML = renderHeader() + '<div class="content">' + renderContent() + '</div>';
-  bindEvents();
+function newSubPergola(){return{id:Date.now()+Math.random(),model:'',sirina:'',dubina:'',zadnja:'',prednja:'',cerada:''}}
+function newSubStaklo(){return{id:Date.now()+Math.random(),model:'',sirina:'',visina:'',vrstaStakla:''}}
+function newProject(tab){
+  const sub=tab==='pergole'?newSubPergola():newSubStaklo();
+  return{id:Date.now(),lokacija:'',klijent:'',datum:'',rokDana:'',rokDatum:'',stavke:[sub],ugovoreno:'',avans:'',datumAvansa:'',status:'Ponuda',napomena:''};
 }
 
-function renderHeader() {
-  const pLen = (state.data.pergole||[]).length;
-  const sLen = (state.data.stakla||[]).length;
-  return `<div class="header">
-    <div class="tabs">
-      <button class="tab ${state.tab==='pergole'?'active':''}" data-tab="pergole">Pergole <span style="opacity:.5;font-weight:400">(${pLen})</span></button>
-      <button class="tab ${state.tab==='stakla'?'active':''}" data-tab="stakla">Stakla <span style="opacity:.5;font-weight:400">(${sLen})</span></button>
-    </div>
-    <div class="nav">
-      <button class="nav-btn ${state.view==='list'?'active':''}" data-view="list">Kartice</button>
-      <button class="nav-btn ${state.view==='table'?'active':''}" data-view="table">Tabela</button>
-      <button class="btn-add" data-action="add">+ Novi</button>
-    </div>
+// Deadline calc
+function deadlineInfo(proj){
+  if(!proj.datum||(!proj.rokDana&&!proj.rokDatum)||proj.status==='Završeno') return null;
+  const start=new Date(proj.datum+'T00:00:00');
+  let end;
+  if(proj.rokDatum){end=new Date(proj.rokDatum+'T00:00:00')}
+  else{end=new Date(start);end.setDate(end.getDate()+parseInt(proj.rokDana))}
+  const now=new Date();now.setHours(0,0,0,0);
+  const totalDays=Math.max(1,Math.round((end-start)/864e5));
+  const elapsed=Math.round((now-start)/864e5);
+  const remaining=Math.round((end-now)/864e5);
+  const pct=Math.min(100,Math.max(0,Math.round(elapsed/totalDays*100)));
+  let color,label,cls;
+  if(remaining<0){color='var(--red)';label=`⚠ Rok istekao pre ${Math.abs(remaining)} dana`;cls='deadline-danger'}
+  else if(remaining<=3){color='var(--red)';label=`⚠ Još ${remaining} dana!`;cls='deadline-danger'}
+  else if(remaining<=7){color='var(--amber)';label=`Još ${remaining} dana`;cls='deadline-warn'}
+  else{color='var(--green)';label=`Još ${remaining} dana (rok: ${fmtD(end.toISOString().slice(0,10))})`;cls='deadline-ok'}
+  return{pct,color,label,cls,remaining,endDate:end.toISOString().slice(0,10)};
+}
+
+function renderProgressBar(proj){
+  const info=deadlineInfo(proj);
+  if(!info) return '';
+  return `<div class="progress-wrap">
+    <div class="progress-label"><span style="color:var(--text3)">${info.label}</span><span style="color:${info.color}">${info.pct}%</span></div>
+    <div class="progress-bar"><div class="progress-fill" style="width:${info.pct}%;background:${info.color}"></div></div>
   </div>`;
 }
 
-function renderContent() {
-  if (state.view === 'form') return renderForm();
-  if (state.view === 'table') return renderTable() + renderCashFlow() + renderExport();
-  return renderCards() + renderCashFlow() + renderExport();
+// ─── RENDER ───
+function render(){
+  document.getElementById('app').innerHTML=renderHeader()+'<div class="content">'+renderContent()+'</div>';
+  bind();
 }
-
-function renderBadge(s) {
-  return `<span class="badge badge-${STATUS_CLASS[s]||'ponuda'}">${s}</span>`;
+function renderHeader(){
+  const pL=(S.data.pergole||[]).length, sL=(S.data.stakla||[]).length;
+  return `<div class="header"><div class="tabs">
+    <button class="tab ${S.tab==='pergole'?'active':''}" data-tab="pergole">Pergole <span style="opacity:.5;font-weight:400">(${pL})</span></button>
+    <button class="tab ${S.tab==='stakla'?'active':''}" data-tab="stakla">Stakla <span style="opacity:.5;font-weight:400">(${sL})</span></button>
+  </div><div class="nav">
+    <button class="nav-btn ${S.view==='list'?'active':''}" data-view="list">Kartice</button>
+    <button class="nav-btn ${S.view==='table'?'active':''}" data-view="table">Tabela</button>
+    <button class="btn-add" data-action="add">+ Novi</button>
+  </div></div>`;
 }
+function renderContent(){
+  if(S.view==='form') return renderForm();
+  if(S.view==='table') return renderTable()+renderCashFlow()+renderExport();
+  return renderCards()+renderCashFlow()+renderExport();
+}
+function badge(s){return `<span class="badge badge-${STATUS_CLASS[s]||'ponuda'}">${s}</span>`}
 
-function renderCards() {
-  const list = items();
-  if (!list.length) return '<div class="empty">Nema stavki. Dodaj novu.</div>';
-  return list.map(item => {
-    const pr = num(item.ugovoreno) - num(item.avans);
-    const prColor = pr > 0 ? 'var(--amber)' : 'var(--green)';
-    const dims = state.tab === 'pergole'
-      ? `${item.sirina||'-'}×${item.dubina||'-'}`
-      : `${item.sirina||'-'}×${item.visina||'-'}`;
-    const extra = state.tab === 'pergole'
-      ? (item.cerada ? `<span>Cerada: ${item.cerada}</span>` : '')
-      : (item.vrstaStakla ? `<span>${item.vrstaStakla}</span>` : '');
-    const fin = num(item.ugovoreno) > 0 ? `<div class="card-fin">
-      <span>Ugovor: <b style="color:var(--text)">${fmt(num(item.ugovoreno))}</b></span>
-      <span>Avans: <b style="color:var(--green)">${fmt(num(item.avans))}</b></span>
-      <span>Ostalo: <b style="color:${prColor}">${fmt(pr)}</b></span>
-    </div>` : '';
-    return `<div class="card" data-edit="${item.id}">
-      <div class="card-top">
-        <div><div class="card-title">${item.lokacija||'—'}</div>
-        <div class="card-sub">${item.klijent||'—'}${item.datum?' · '+fmtDate(item.datum):''}</div></div>
-        ${renderBadge(item.status)}
-      </div>
-      <div class="card-tags">
-        ${item.model?`<span class="card-tag">${item.model}</span>`:''}
-        ${item.sirina?`<span>${dims}</span>`:''}
-        ${extra}
-      </div>
-      ${fin}
+function renderCards(){
+  const list=items();
+  if(!list.length) return '<div class="empty">Nema projekata. Dodaj novi.</div>';
+  return list.map(p=>{
+    const pr=num(p.ugovoreno)-num(p.avans), prC=pr>0?'var(--amber)':'var(--green)';
+    const cnt=p.stavke?p.stavke.length:0;
+    const itemLines=(p.stavke||[]).map((s,i)=>{
+      if(S.tab==='pergole'){
+        return `<div class="card-item-line"><span class="card-tag">${s.model||'?'}</span><span>${s.sirina||'-'}×${s.dubina||'-'} mm</span>${s.cerada?'<span style="color:var(--text3)">'+s.cerada+'</span>':''}</div>`;
+      }else{
+        return `<div class="card-item-line"><span class="card-tag">${s.model||'?'}</span><span>${s.sirina||'-'}×${s.visina||'-'} mm</span>${s.vrstaStakla?'<span style="color:var(--text3)">'+s.vrstaStakla+'</span>':''}</div>`;
+      }
+    }).join('');
+    const fin=num(p.ugovoreno)>0?`<div class="card-fin">
+      <span>Ugovor: <b style="color:var(--text)">${fmt(num(p.ugovoreno))}</b></span>
+      <span>Avans: <b style="color:var(--green)">${fmt(num(p.avans))}</b></span>
+      <span>Ostalo: <b style="color:${prC}">${fmt(pr)}</b></span></div>`:'';
+    return `<div class="card" data-edit="${p.id}">
+      <div class="card-top"><div>
+        <div class="card-title">${p.lokacija||'—'} ${cnt>1?'<span style="font-size:11px;color:var(--blue);font-weight:400">('+cnt+' stavke)</span>':''}</div>
+        <div class="card-sub">${p.klijent||'—'}${p.datum?' · '+fmtD(p.datum):''}</div>
+      </div>${badge(p.status)}</div>
+      <div class="card-items">${itemLines}</div>
+      ${fin}${renderProgressBar(p)}
     </div>`;
   }).join('');
 }
 
-function renderTable() {
-  const list = items();
-  if (!list.length) return '<div class="empty">Nema stavki.</div>';
-  const rows = list.map((item, i) => {
-    const pr = num(item.ugovoreno) - num(item.avans);
-    const dims = state.tab === 'pergole'
-      ? `${item.sirina||'-'}×${item.dubina||'-'}`
-      : `${item.sirina||'-'}×${item.visina||'-'}`;
-    return `<tr data-edit="${item.id}">
-      <td style="color:var(--text3)">${i+1}</td>
-      <td style="font-weight:600;color:#f1f5f9">${item.lokacija||'—'}</td>
-      <td>${item.klijent||'—'}</td>
-      <td><span class="card-tag">${item.model||'—'}</span></td>
-      <td style="color:var(--text2)">${dims}</td>
-      <td style="text-align:right">${num(item.ugovoreno)?fmt(num(item.ugovoreno)):'—'}</td>
-      <td style="text-align:right;color:var(--green)">${num(item.avans)?fmt(num(item.avans)):'—'}</td>
-      <td style="text-align:right;color:${pr>0?'var(--amber)':'var(--green)'}">${num(item.ugovoreno)?fmt(pr):'—'}</td>
-      <td>${renderBadge(item.status)}</td>
-    </tr>`;
-  }).join('');
+function renderTable(){
+  const list=items();
+  if(!list.length) return '<div class="empty">Nema projekata.</div>';
+  const isPergole=S.tab==='pergole';
+  const rows=[];
+  list.forEach(p=>{
+    const stv=p.stavke||[];
+    const pr=num(p.ugovoreno)-num(p.avans);
+    const info=deadlineInfo(p);
+    const rokTd=info?`<span style="color:${info.color}">${info.remaining}d</span>`:'—';
+    stv.forEach((s,i)=>{
+      const dims=isPergole?`${s.sirina||'-'}×${s.dubina||'-'}`:`${s.sirina||'-'}×${s.visina||'-'}`;
+      const extra=isPergole?(s.cerada||'—'):(s.vrstaStakla||'—');
+      rows.push(`<tr data-edit="${p.id}">
+        ${i===0?`<td rowspan="${stv.length}" style="color:var(--text3);vertical-align:top">${rows.length+1}</td>
+        <td rowspan="${stv.length}" style="font-weight:600;color:#f1f5f9;vertical-align:top">${p.lokacija||'—'}</td>
+        <td rowspan="${stv.length}" style="vertical-align:top">${p.klijent||'—'}</td>`:''}
+        <td><span class="card-tag">${s.model||'—'}</span></td>
+        <td style="color:var(--text2)">${dims}</td>
+        <td>${extra}</td>
+        ${i===0?`<td rowspan="${stv.length}" style="text-align:right;vertical-align:top">${num(p.ugovoreno)?fmt(num(p.ugovoreno)):'—'}</td>
+        <td rowspan="${stv.length}" style="text-align:right;color:var(--green);vertical-align:top">${num(p.avans)?fmt(num(p.avans)):'—'}</td>
+        <td rowspan="${stv.length}" style="text-align:right;color:${pr>0?'var(--amber)':'var(--green)'};vertical-align:top">${num(p.ugovoreno)?fmt(pr):'—'}</td>
+        <td rowspan="${stv.length}" style="vertical-align:top">${rokTd}</td>
+        <td rowspan="${stv.length}" style="vertical-align:top">${badge(p.status)}</td>`:''}
+      </tr>`);
+    });
+  });
   return `<div class="table-wrap"><table>
-    <thead><tr><th>#</th><th>Lokacija</th><th>Klijent</th><th>Model</th><th>Dim.</th><th style="text-align:right">Ugovor</th><th style="text-align:right">Avans</th><th style="text-align:right">Ostalo</th><th>Status</th></tr></thead>
-    <tbody>${rows}</tbody>
-  </table></div>`;
+    <thead><tr><th>#</th><th>Lokacija</th><th>Klijent</th><th>Model</th><th>Dim.</th><th>${isPergole?'Cerada':'Staklo'}</th><th style="text-align:right">Ugovor</th><th style="text-align:right">Avans</th><th style="text-align:right">Ostalo</th><th>Rok</th><th>Status</th></tr></thead>
+    <tbody>${rows.join('')}</tbody></table></div>`;
 }
 
-function renderForm() {
-  const item = items().find(i => i.id === state.editId);
-  if (!item) { state.view = 'list'; return renderCards(); }
-  const pr = num(item.ugovoreno) - num(item.avans);
-  const models = state.tab === 'pergole' ? MODELS_P : MODELS_S;
-  const modelOpts = models.map(m => `<option value="${m}" ${item.model===m?'selected':''}>${m}</option>`).join('');
-  const statusBtns = STATUSES.map(s => `<button class="status-btn ${item.status===s?'active':''}" data-status="${s}" style="${item.status===s?'border-color:'+STATUS_COLOR[s]+';background:'+STATUS_COLOR[s]+'22;color:'+STATUS_COLOR[s]:''}">${s}</button>`).join('');
+function renderForm(){
+  const p=items().find(i=>i.id===S.editId);
+  if(!p){S.view='list';return renderCards()}
+  const pr=num(p.ugovoreno)-num(p.avans);
+  const isPergole=S.tab==='pergole';
+  const info=deadlineInfo(p);
 
-  let dimsHTML;
-  if (state.tab === 'pergole') {
-    dimsHTML = `
-      <div class="form-row">
-        <div class="form-group"><label class="form-label">Širina</label><input type="number" data-field="sirina" value="${item.sirina}" inputmode="numeric"></div>
-        <div class="form-group"><label class="form-label">Dubina</label><input type="number" data-field="dubina" value="${item.dubina}" inputmode="numeric"></div>
-      </div>
-      <div class="form-row">
-        <div class="form-group"><label class="form-label">Zadnja visina</label><input type="number" data-field="zadnja" value="${item.zadnja}" inputmode="numeric"></div>
-        <div class="form-group"><label class="form-label">Prednja visina</label><input type="number" data-field="prednja" value="${item.prednja}" inputmode="numeric"></div>
-      </div>
-      <div class="form-group"><label class="form-label">Boja cerade</label><input data-field="cerada" value="${item.cerada||''}" placeholder="npr. bela, antracit..."></div>`;
-  } else {
-    const glassOpts = GLASS.map(g => `<option value="${g}" ${item.vrstaStakla===g?'selected':''}>${g}</option>`).join('');
-    dimsHTML = `
-      <div class="form-row">
-        <div class="form-group"><label class="form-label">Širina</label><input type="number" data-field="sirina" value="${item.sirina}" inputmode="numeric"></div>
-        <div class="form-group"><label class="form-label">Visina</label><input type="number" data-field="visina" value="${item.visina}" inputmode="numeric"></div>
-      </div>
-      <div class="form-group"><label class="form-label">Vrsta stakla</label><select data-field="vrstaStakla"><option value="">—</option>${glassOpts}</select></div>`;
-  }
+  const statusBtns=STATUSES.map(s=>`<button class="status-btn ${p.status===s?'active':''}" data-status="${s}" style="${p.status===s?'border-color:'+STATUS_COLOR[s]+';background:'+STATUS_COLOR[s]+'22;color:'+STATUS_COLOR[s]:''}">${s}</button>`).join('');
+
+  const subItems=(p.stavke||[]).map((s,idx)=>{
+    if(isPergole){
+      const modelOpts=MODELS_P.map(m=>`<option value="${m}" ${s.model===m?'selected':''}>${m}</option>`).join('');
+      return `<div class="sub-item">
+        <div class="sub-item-header"><span class="sub-item-num">Pergola ${idx+1}</span>
+        ${(p.stavke||[]).length>1?`<button class="sub-item-del" data-del-sub="${idx}">✕</button>`:''}</div>
+        <div class="form-group"><label class="form-label">Model</label><select data-sub="${idx}" data-sf="model"><option value="">—</option>${modelOpts}</select></div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Širina</label><input type="number" data-sub="${idx}" data-sf="sirina" value="${s.sirina}" inputmode="numeric"></div>
+          <div class="form-group"><label class="form-label">Dubina</label><input type="number" data-sub="${idx}" data-sf="dubina" value="${s.dubina}" inputmode="numeric"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Zadnja vis.</label><input type="number" data-sub="${idx}" data-sf="zadnja" value="${s.zadnja}" inputmode="numeric"></div>
+          <div class="form-group"><label class="form-label">Prednja vis.</label><input type="number" data-sub="${idx}" data-sf="prednja" value="${s.prednja}" inputmode="numeric"></div>
+        </div>
+        <div class="form-group"><label class="form-label">Boja cerade</label><input data-sub="${idx}" data-sf="cerada" value="${s.cerada||''}" placeholder="npr. bela, antracit..."></div>
+      </div>`;
+    } else {
+      const modelOpts=MODELS_S.map(m=>`<option value="${m}" ${s.model===m?'selected':''}>${m}</option>`).join('');
+      const glassOpts=GLASS.map(g=>`<option value="${g}" ${s.vrstaStakla===g?'selected':''}>${g}</option>`).join('');
+      return `<div class="sub-item">
+        <div class="sub-item-header"><span class="sub-item-num">Staklo ${idx+1}</span>
+        ${(p.stavke||[]).length>1?`<button class="sub-item-del" data-del-sub="${idx}">✕</button>`:''}</div>
+        <div class="form-group"><label class="form-label">Model</label><select data-sub="${idx}" data-sf="model"><option value="">—</option>${modelOpts}</select></div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Širina</label><input type="number" data-sub="${idx}" data-sf="sirina" value="${s.sirina}" inputmode="numeric"></div>
+          <div class="form-group"><label class="form-label">Visina</label><input type="number" data-sub="${idx}" data-sf="visina" value="${s.visina}" inputmode="numeric"></div>
+        </div>
+        <div class="form-group"><label class="form-label">Vrsta stakla</label><select data-sub="${idx}" data-sf="vrstaStakla"><option value="">—</option>${glassOpts}</select></div>
+      </div>`;
+    }
+  }).join('');
+
+  const deadlineHTML=info?`<div class="deadline-alert ${info.cls}">${info.label}</div>${renderProgressBar(p)}`:'';
 
   return `
     <div style="display:flex;justify-content:space-between;margin-bottom:12px">
       <button class="form-back" data-action="back">← Nazad</button>
-      <button class="form-del" data-action="delete" data-id="${item.id}">Obriši</button>
+      <button class="form-del" data-action="delete" data-id="${p.id}">Obriši projekat</button>
     </div>
-    <div class="form-section">Osnovni podaci</div>
-    <div class="form-group"><label class="form-label">Lokacija</label><input data-field="lokacija" value="${item.lokacija||''}" placeholder="Grad / adresa"></div>
-    <div class="form-group"><label class="form-label">Klijent</label><input data-field="klijent" value="${item.klijent||''}" placeholder="Ime klijenta"></div>
+    <div class="form-section">Projekat</div>
+    <div class="form-group"><label class="form-label">Lokacija</label><input data-field="lokacija" value="${p.lokacija||''}" placeholder="Grad / adresa"></div>
+    <div class="form-group"><label class="form-label">Klijent</label><input data-field="klijent" value="${p.klijent||''}" placeholder="Ime klijenta"></div>
     <div class="form-row">
-      <div class="form-group"><label class="form-label">Datum dogovora</label><input type="date" data-field="datum" value="${item.datum||''}"></div>
-      <div class="form-group"><label class="form-label">Model</label><select data-field="model"><option value="">—</option>${modelOpts}</select></div>
+      <div class="form-group"><label class="form-label">Datum dogovora</label><input type="date" data-field="datum" value="${p.datum||''}"></div>
+      <div class="form-group"><label class="form-label">Rok (broj dana)</label><input type="number" data-field="rokDana" value="${p.rokDana||''}" inputmode="numeric" placeholder="npr. 30"></div>
     </div>
-    <div class="form-section">Dimenzije (mm)</div>
-    ${dimsHTML}
+    <div class="form-group"><label class="form-label">Ili konkretan datum roka</label><input type="date" data-field="rokDatum" value="${p.rokDatum||''}"></div>
+    ${deadlineHTML}
+
+    <div class="form-section">Stavke (${(p.stavke||[]).length})</div>
+    ${subItems}
+    <button class="btn-add-item" data-action="add-sub">+ Dodaj ${isPergole?'pergolu':'staklo'}</button>
+
     <div class="form-section">Finansije (EUR)</div>
     <div class="form-row">
-      <div class="form-group"><label class="form-label">Ugovoreno</label><input type="number" data-field="ugovoreno" value="${item.ugovoreno}" inputmode="decimal"></div>
-      <div class="form-group"><label class="form-label">Avans</label><input type="number" data-field="avans" value="${item.avans}" inputmode="decimal"></div>
+      <div class="form-group"><label class="form-label">Ugovoreno</label><input type="number" data-field="ugovoreno" value="${p.ugovoreno}" inputmode="decimal"></div>
+      <div class="form-group"><label class="form-label">Avans</label><input type="number" data-field="avans" value="${p.avans}" inputmode="decimal"></div>
     </div>
-    <div class="form-group"><label class="form-label">Datum avansa</label><input type="date" data-field="datumAvansa" value="${item.datumAvansa||''}"></div>
+    <div class="form-group"><label class="form-label">Datum avansa</label><input type="date" data-field="datumAvansa" value="${p.datumAvansa||''}"></div>
     <div class="form-preostalo">
       <span style="color:var(--text2);font-size:12px">Preostalo:</span>
-      <span style="color:#60a5fa;font-size:14px;font-weight:700">${fmt(pr)}</span>
+      <span id="preostalo-val" style="color:#60a5fa;font-size:14px;font-weight:700">${fmt(pr)}</span>
     </div>
     <div class="form-section">Status</div>
     <div class="form-group"><div class="status-btns">${statusBtns}</div></div>
-    <div class="form-group"><label class="form-label">Napomena</label><textarea data-field="napomena" rows="3">${item.napomena||''}</textarea></div>`;
+    <div class="form-group"><label class="form-label">Napomena</label><textarea data-field="napomena" rows="3">${p.napomena||''}</textarea></div>`;
 }
 
-function renderCashFlow() {
-  const list = items();
-  const tU = list.reduce((s,i) => s+num(i.ugovoreno), 0);
-  const tA = list.reduce((s,i) => s+num(i.avans), 0);
-  const tP = tU - tA;
-  const akt = list.filter(i => i.status==='U izradi'||i.status==='Montaža').length;
-  const zav = list.filter(i => i.status==='Završeno').length;
+function renderCashFlow(){
+  const list=items();
+  const tU=list.reduce((s,i)=>s+num(i.ugovoreno),0);
+  const tA=list.reduce((s,i)=>s+num(i.avans),0);
+  const tP=tU-tA;
+  const akt=list.filter(i=>i.status==='U izradi'||i.status==='Montaža').length;
+  const zav=list.filter(i=>i.status==='Završeno').length;
+  const totalStavki=list.reduce((s,p)=>s+(p.stavke?p.stavke.length:0),0);
+  // Deadline warnings
+  const overdue=list.filter(p=>{const i=deadlineInfo(p);return i&&i.remaining<0}).length;
+  const soon=list.filter(p=>{const i=deadlineInfo(p);return i&&i.remaining>=0&&i.remaining<=7}).length;
+  const alerts=[];
+  if(overdue) alerts.push(`<span style="color:var(--red)">⚠ ${overdue} prekoračen rok</span>`);
+  if(soon) alerts.push(`<span style="color:var(--amber)">⏰ ${soon} uskoro ističe</span>`);
+
   return `<div class="cashflow">
     <div class="cashflow-title">Cash Flow</div>
     <div class="cashflow-row"><span style="font-size:12px;color:var(--text2)">Ugovoreno</span><span style="font-size:13px;font-weight:700">${fmt(tU)}</span></div>
     <div class="cashflow-row"><span style="font-size:12px;color:var(--text2)">Naplaćeno</span><span style="font-size:13px;font-weight:700;color:var(--green)">${fmt(tA)}</span></div>
     <div class="cashflow-row"><span style="font-size:12px;color:var(--text2)">Preostalo</span><span style="font-size:13px;font-weight:700;color:${tP>0?'var(--amber)':'var(--green)'}">${fmt(tP)}</span></div>
     <div class="cashflow-stats">
-      <span style="color:var(--text3)">Ukupno: <b style="color:var(--text)">${list.length}</b></span>
+      <span style="color:var(--text3)">Projekata: <b style="color:var(--text)">${list.length}</b></span>
+      <span style="color:var(--text3)">Stavki: <b style="color:var(--text)">${totalStavki}</b></span>
       <span style="color:var(--text3)">Aktivnih: <b style="color:var(--blue)">${akt}</b></span>
       <span style="color:var(--text3)">Završenih: <b style="color:var(--green)">${zav}</b></span>
     </div>
+    ${alerts.length?'<div style="margin-top:8px;font-size:11px;display:flex;gap:12px">'+alerts.join('')+'</div>':''}
   </div>`;
 }
 
-function renderExport() {
+function renderExport(){
   return `<div class="export-bar">
-    <button class="btn-export" data-action="export-csv">📥 Export CSV</button>
-    <button class="btn-export" data-action="export-json">💾 Backup JSON</button>
-    <button class="btn-export" data-action="import-json">📂 Import JSON</button>
-    <button class="btn-export" data-action="reset" style="border-color:#7f1d1d;color:var(--red)">🗑 Reset sve</button>
-  </div>
-  <input type="file" id="import-file" accept=".json" style="display:none">`;
+    <button class="btn-export" data-action="export-csv">📥 CSV</button>
+    <button class="btn-export" data-action="export-json">💾 Backup</button>
+    <button class="btn-export" data-action="import-json">📂 Import</button>
+    <button class="btn-export" data-action="reset" style="border-color:#7f1d1d;color:var(--red)">🗑 Reset</button>
+  </div><input type="file" id="import-file" accept=".json" style="display:none">`;
 }
 
 // ─── EVENTS ───
-function bindEvents() {
-  // Tabs
-  document.querySelectorAll('[data-tab]').forEach(el => {
-    el.onclick = () => { state.tab = el.dataset.tab; state.view = 'list'; state.editId = null; render(); };
+function bind(){
+  document.querySelectorAll('[data-tab]').forEach(el=>{el.onclick=()=>{S.tab=el.dataset.tab;S.view='list';S.editId=null;render()}});
+  document.querySelectorAll('[data-view]').forEach(el=>{el.onclick=()=>{S.view=el.dataset.view;S.editId=null;render()}});
+  document.querySelectorAll('[data-action="add"]').forEach(el=>{el.onclick=()=>{
+    const p=newProject(S.tab);S.data[S.tab].push(p);S.editId=p.id;S.view='form';save();render();
+  }});
+  document.querySelectorAll('[data-edit]').forEach(el=>{el.onclick=()=>{S.editId=parseInt(el.dataset.edit);S.view='form';render()}});
+  document.querySelectorAll('[data-action="back"]').forEach(el=>{el.onclick=()=>{S.view='list';S.editId=null;render()}});
+  document.querySelectorAll('[data-action="delete"]').forEach(el=>{el.onclick=()=>{
+    if(!confirm('Obrisati ceo projekat sa svim stavkama?')) return;
+    S.data[S.tab]=S.data[S.tab].filter(i=>i.id!==parseInt(el.dataset.id));
+    S.view='list';S.editId=null;save();render();
+  }});
+
+  // Project fields
+  document.querySelectorAll('[data-field]').forEach(el=>{
+    const h=()=>{const p=S.data[S.tab].find(i=>i.id===S.editId);if(p){p[el.dataset.field]=el.value;save();
+      const pv=document.getElementById('preostalo-val');if(pv)pv.textContent=fmt(num(p.ugovoreno)-num(p.avans));
+    }};
+    el.oninput=h;el.onchange=h;
   });
-  // Nav
-  document.querySelectorAll('[data-view]').forEach(el => {
-    el.onclick = () => { state.view = el.dataset.view; state.editId = null; render(); };
+
+  // Sub-item fields
+  document.querySelectorAll('[data-sf]').forEach(el=>{
+    const h=()=>{const p=S.data[S.tab].find(i=>i.id===S.editId);if(p&&p.stavke){
+      const idx=parseInt(el.dataset.sub);if(p.stavke[idx])p.stavke[idx][el.dataset.sf]=el.value;save();
+    }};
+    el.oninput=h;el.onchange=h;
   });
-  // Add
-  document.querySelectorAll('[data-action="add"]').forEach(el => {
-    el.onclick = () => {
-      const item = state.tab === 'pergole' ? newPergola() : newStaklo();
-      state.data[state.tab].push(item);
-      state.editId = item.id;
-      state.view = 'form';
-      save(); render();
-    };
-  });
-  // Card/row edit
-  document.querySelectorAll('[data-edit]').forEach(el => {
-    el.onclick = () => { state.editId = parseInt(el.dataset.edit); state.view = 'form'; render(); };
-  });
-  // Form back
-  document.querySelectorAll('[data-action="back"]').forEach(el => {
-    el.onclick = () => { state.view = 'list'; state.editId = null; render(); };
-  });
-  // Form delete
-  document.querySelectorAll('[data-action="delete"]').forEach(el => {
-    el.onclick = () => {
-      if (!confirm('Obrisati stavku?')) return;
-      const id = parseInt(el.dataset.id);
-      state.data[state.tab] = state.data[state.tab].filter(i => i.id !== id);
-      state.view = 'list'; state.editId = null;
-      save(); render();
-    };
-  });
-  // Form fields
-  document.querySelectorAll('[data-field]').forEach(el => {
-    const handler = () => {
-      const item = state.data[state.tab].find(i => i.id === state.editId);
-      if (item) { item[el.dataset.field] = el.value; save(); updatePreostalo(); }
-    };
-    el.oninput = handler;
-    el.onchange = handler;
-  });
-  // Status buttons
-  document.querySelectorAll('[data-status]').forEach(el => {
-    el.onclick = () => {
-      const item = state.data[state.tab].find(i => i.id === state.editId);
-      if (item) { item.status = el.dataset.status; save(); render(); }
-    };
-  });
-  // Export CSV
-  document.querySelectorAll('[data-action="export-csv"]').forEach(el => { el.onclick = exportCSV; });
-  document.querySelectorAll('[data-action="export-json"]').forEach(el => { el.onclick = exportJSON; });
-  document.querySelectorAll('[data-action="import-json"]').forEach(el => { el.onclick = () => document.getElementById('import-file').click(); });
-  document.querySelectorAll('[data-action="reset"]').forEach(el => { el.onclick = resetData; });
-  const fileInput = document.getElementById('import-file');
-  if (fileInput) fileInput.onchange = importJSON;
+
+  // Add sub-item
+  document.querySelectorAll('[data-action="add-sub"]').forEach(el=>{el.onclick=()=>{
+    const p=S.data[S.tab].find(i=>i.id===S.editId);
+    if(p){if(!p.stavke)p.stavke=[];p.stavke.push(S.tab==='pergole'?newSubPergola():newSubStaklo());save();render()}
+  }});
+
+  // Delete sub-item
+  document.querySelectorAll('[data-del-sub]').forEach(el=>{el.onclick=(e)=>{
+    e.stopPropagation();
+    if(!confirm('Obrisati stavku?')) return;
+    const p=S.data[S.tab].find(i=>i.id===S.editId);
+    if(p&&p.stavke){p.stavke.splice(parseInt(el.dataset.delSub),1);save();render()}
+  }});
+
+  // Status
+  document.querySelectorAll('[data-status]').forEach(el=>{el.onclick=()=>{
+    const p=S.data[S.tab].find(i=>i.id===S.editId);if(p){p.status=el.dataset.status;save();render()}
+  }});
+
+  // Export
+  document.querySelectorAll('[data-action="export-csv"]').forEach(el=>{el.onclick=exportCSV});
+  document.querySelectorAll('[data-action="export-json"]').forEach(el=>{el.onclick=exportJSON});
+  document.querySelectorAll('[data-action="import-json"]').forEach(el=>{el.onclick=()=>document.getElementById('import-file').click()});
+  document.querySelectorAll('[data-action="reset"]').forEach(el=>{el.onclick=resetData});
+  const fi=document.getElementById('import-file');if(fi)fi.onchange=importJSON;
 }
 
-function updatePreostalo() {
-  const el = document.querySelector('.form-preostalo span:last-child');
-  if (el) {
-    const item = state.data[state.tab].find(i => i.id === state.editId);
-    if (item) el.textContent = fmt(num(item.ugovoreno) - num(item.avans));
-  }
-}
-
-// ─── EXPORT/IMPORT ───
-function exportCSV() {
-  const list = items();
-  if (!list.length) return alert('Nema podataka.');
-  const headers = state.tab === 'pergole'
-    ? ['Lokacija','Klijent','Datum','Model','Širina','Dubina','Zadnja vis.','Prednja vis.','Cerada','Ugovoreno','Avans','Datum avansa','Preostalo','Status','Napomena']
-    : ['Lokacija','Klijent','Datum','Model','Širina','Visina','Vrsta stakla','Ugovoreno','Avans','Datum avansa','Preostalo','Status','Napomena'];
-  const rows = list.map(i => {
-    const pr = num(i.ugovoreno) - num(i.avans);
-    if (state.tab === 'pergole') {
-      return [i.lokacija,i.klijent,i.datum,i.model,i.sirina,i.dubina,i.zadnja,i.prednja,i.cerada,i.ugovoreno,i.avans,i.datumAvansa,pr,i.status,i.napomena];
-    }
-    return [i.lokacija,i.klijent,i.datum,i.model,i.sirina,i.visina,i.vrstaStakla,i.ugovoreno,i.avans,i.datumAvansa,pr,i.status,i.napomena];
+function exportCSV(){
+  const list=items();if(!list.length)return alert('Nema podataka.');
+  const isPergole=S.tab==='pergole';
+  const headers=isPergole
+    ?['Lokacija','Klijent','Datum','Rok','Model','Širina','Dubina','Zad.vis','Pred.vis','Cerada','Ugovoreno','Avans','Preostalo','Status','Napomena']
+    :['Lokacija','Klijent','Datum','Rok','Model','Širina','Visina','Vrsta stakla','Ugovoreno','Avans','Preostalo','Status','Napomena'];
+  const rows=[];
+  list.forEach(p=>{
+    const pr=num(p.ugovoreno)-num(p.avans);
+    const info=deadlineInfo(p);
+    const rok=info?info.endDate:'';
+    (p.stavke||[{}]).forEach((s,i)=>{
+      if(isPergole) rows.push([p.lokacija,i===0?p.klijent:'',i===0?p.datum:'',i===0?rok:'',s.model,s.sirina,s.dubina,s.zadnja,s.prednja,s.cerada,i===0?p.ugovoreno:'',i===0?p.avans:'',i===0?pr:'',i===0?p.status:'',i===0?p.napomena:'']);
+      else rows.push([p.lokacija,i===0?p.klijent:'',i===0?p.datum:'',i===0?rok:'',s.model,s.sirina,s.visina,s.vrstaStakla,i===0?p.ugovoreno:'',i===0?p.avans:'',i===0?pr:'',i===0?p.status:'',i===0?p.napomena:'']);
+    });
   });
-  const csv = '\uFEFF' + [headers,...rows].map(r => r.map(v => `"${(v||'').toString().replace(/"/g,'""')}"`).join(',')).join('\n');
-  downloadFile(csv, `${state.tab}_${new Date().toISOString().slice(0,10)}.csv`, 'text/csv;charset=utf-8');
+  const csv='\uFEFF'+[headers,...rows].map(r=>r.map(v=>`"${(v||'').toString().replace(/"/g,'""')}"`).join(',')).join('\n');
+  dl(csv,`${S.tab}_${today()}.csv`,'text/csv;charset=utf-8');
 }
-
-function exportJSON() {
-  const json = JSON.stringify(state.data, null, 2);
-  downloadFile(json, `evidencija_backup_${new Date().toISOString().slice(0,10)}.json`, 'application/json');
+function exportJSON(){dl(JSON.stringify(S.data,null,2),`evidencija_backup_${today()}.json`,'application/json')}
+function importJSON(e){
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=ev=>{try{const d=JSON.parse(ev.target.result);
+    if(d.pergole||d.stakla){if(confirm(`Import: ${(d.pergole||[]).length} pergola, ${(d.stakla||[]).length} stakala. Zameniti?`)){S.data=d;save();render()}}
+    else alert('Neispravan format.')}catch(e){alert('Greška.')}};
+  r.readAsText(f);e.target.value='';
 }
+function resetData(){if(!confirm('Obrisati SVE podatke?'))return;if(!confirm('Poslednja šansa!')){return}S.data={pergole:[],stakla:[]};save();render()}
+function dl(c,n,t){const b=new Blob([c],{type:t}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=n;a.click();URL.revokeObjectURL(u)}
 
-function importJSON(e) {
-  const file = e.target.files[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = (ev) => {
-    try {
-      const data = JSON.parse(ev.target.result);
-      if (data.pergole || data.stakla) {
-        if (confirm(`Import: ${(data.pergole||[]).length} pergola, ${(data.stakla||[]).length} stakala. Zameniti sve podatke?`)) {
-          state.data = data;
-          save(); render();
-        }
-      } else alert('Neispravan format.');
-    } catch(e) { alert('Greška pri čitanju fajla.'); }
-  };
-  reader.readAsText(file);
-  e.target.value = '';
-}
-
-function resetData() {
-  if (!confirm('Obrisati SVE podatke? Ovo se ne može poništiti.')) return;
-  if (!confirm('Jesi siguran? Poslednja šansa.')) return;
-  state.data = { pergole: [], stakla: [] };
-  save(); render();
-}
-
-function downloadFile(content, filename, type) {
-  const blob = new Blob([content], { type });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url; a.download = filename; a.click();
-  URL.revokeObjectURL(url);
-}
-
-// ─── INIT ───
-load();
-render();
-
-// Register SW for PWA
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('sw.js').catch(() => {});
-}
+load();render();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
 </html>
