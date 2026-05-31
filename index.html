@@ -10,6 +10,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png">
+<script src="https://accounts.google.com/gsi/client" async defer></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{--bg:#0f1419;--bg2:#1a1f2e;--bg3:#334155;--border:#1e293b;--text:#e2e8f0;--text2:#94a3b8;--text3:#64748b;--blue:#3b82f6;--green:#22c55e;--amber:#f59e0b;--red:#ef4444;--purple:#8b5cf6;--orange:#f97316}
@@ -99,12 +100,34 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
 .export-bar{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
 .btn-export{padding:6px 12px;border:1px solid var(--bg3);border-radius:6px;background:transparent;color:var(--text2);font-size:11px;cursor:pointer}
 .empty{text-align:center;padding:40px;color:var(--text3)}
+
+/* Settings / Drive */
+.nav-icon{padding:5px 10px;border:1px solid var(--bg3);border-radius:6px;background:transparent;color:var(--text3);font-size:14px;cursor:pointer;line-height:1}
+.nav-icon.active{background:var(--bg3);color:var(--text)}
+.settings-card{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin-bottom:12px}
+.settings-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0}
+.settings-row+.settings-row{border-top:1px solid var(--border)}
+.settings-hint{font-size:11px;color:var(--text3);line-height:1.5;margin-top:6px}
+.settings-hint a{color:var(--blue)}
+.drive-status{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.btn-primary{padding:9px 16px;border:none;border-radius:8px;background:#2563eb;color:#fff;font-size:13px;font-weight:700;cursor:pointer}
+.btn-secondary{padding:9px 16px;border:1px solid var(--bg3);border-radius:8px;background:transparent;color:var(--text2);font-size:13px;cursor:pointer}
+.toggle{position:relative;width:42px;height:24px;flex-shrink:0}
+.toggle input{opacity:0;width:0;height:0;position:absolute}
+.toggle-slider{position:absolute;inset:0;background:var(--bg3);border-radius:24px;transition:.2s;cursor:pointer}
+.toggle-slider:before{content:'';position:absolute;width:18px;height:18px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}
+.toggle input:checked+.toggle-slider{background:var(--green)}
+.toggle input:checked+.toggle-slider:before{transform:translateX(18px)}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <script>
 const STORAGE_KEY='luxara-evidencija-v2';
+const SETTINGS_KEY='luxara-settings-v1';
+const DRIVE_SCOPE='https://www.googleapis.com/auth/drive.appdata';
+const DRIVE_FILE='luxara-backup.json';
 const MODELS_P=['PVC','Bioklimatska'];
 const MODELS_S=['Klizni','Harmonika','Fiksno'];
 const GLASS=['Kaljeno','Lamistal','Duplo','Triplo'];
@@ -113,6 +136,8 @@ const STATUS_CLASS={'Ponuda':'ponuda','Ugovor':'ugovor','U izradi':'uizradi','Mo
 const STATUS_COLOR={'Ponuda':'var(--amber)','Ugovor':'var(--purple)','U izradi':'var(--blue)','Montaža':'var(--orange)','Završeno':'var(--green)'};
 
 let S={tab:'pergole',view:'list',editId:null,data:{pergole:[],stakla:[]}};
+let settings={clientId:'',autoBackup:true,lastBackup:''};
+const DRIVE={token:null,tokenExpiry:0,client:null,fileId:null,ready:false,busy:false};
 const num=v=>{const n=parseFloat(v);return isNaN(n)?0:n};
 const fmt=v=>(v||0).toLocaleString('sr-RS',{minimumFractionDigits:0,maximumFractionDigits:0})+' €';
 const fmtD=d=>d?new Date(d+'T00:00:00').toLocaleDateString('sr-RS'):'—';
@@ -120,7 +145,100 @@ const items=()=>S.data[S.tab]||[];
 const today=()=>{const d=new Date();return d.toISOString().slice(0,10)};
 
 function load(){try{const d=localStorage.getItem(STORAGE_KEY);if(d){S.data=JSON.parse(d);}}catch(e){}}
-function save(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(S.data))}catch(e){}}
+function save(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(S.data))}catch(e){}scheduleAutoBackup()}
+function loadSettings(){try{const d=localStorage.getItem(SETTINGS_KEY);if(d)settings=Object.assign(settings,JSON.parse(d))}catch(e){}}
+function saveSettings(){try{localStorage.setItem(SETTINGS_KEY,JSON.stringify(settings))}catch(e){}}
+
+// ─── HTML escape (sigurnost korisničkog unosa) ───
+function esc(v){return (v==null?'':String(v)).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+// ─── GOOGLE DRIVE AUTO-BACKUP ───
+let backupTimer=null;
+function scheduleAutoBackup(){
+  if(!settings.autoBackup||!settings.clientId||!DRIVE.ready)return;
+  clearTimeout(backupTimer);
+  backupTimer=setTimeout(()=>driveBackup(false),8000);
+}
+function initDrive(){
+  if(DRIVE.ready||!settings.clientId)return;
+  if(!(window.google&&google.accounts&&google.accounts.oauth2)){setTimeout(initDrive,500);return}
+  try{
+    DRIVE.client=google.accounts.oauth2.initTokenClient({client_id:settings.clientId,scope:DRIVE_SCOPE,callback:()=>{}});
+    DRIVE.ready=true;
+  }catch(e){DRIVE.ready=false}
+}
+function getToken(interactive){
+  return new Promise((resolve,reject)=>{
+    if(DRIVE.token&&Date.now()<DRIVE.tokenExpiry-60000)return resolve(DRIVE.token);
+    if(!DRIVE.client)return reject('not-ready');
+    DRIVE.client.callback=r=>{
+      if(r.error)return reject(r.error);
+      DRIVE.token=r.access_token;DRIVE.tokenExpiry=Date.now()+(r.expires_in||3600)*1000;resolve(DRIVE.token);
+    };
+    try{DRIVE.client.requestAccessToken({prompt:interactive?'consent':''})}catch(e){reject(e)}
+  });
+}
+async function driveFindFile(token){
+  const r=await fetch(`https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q=${encodeURIComponent("name='"+DRIVE_FILE+"'")}&fields=files(id)`,{headers:{Authorization:'Bearer '+token}});
+  if(!r.ok)throw new Error('list '+r.status);
+  const j=await r.json();return j.files&&j.files[0]?j.files[0].id:null;
+}
+async function driveUpload(token){
+  if(!DRIVE.fileId)DRIVE.fileId=await driveFindFile(token);
+  const content=JSON.stringify(S.data);
+  const meta=DRIVE.fileId?{}:{name:DRIVE_FILE,parents:['appDataFolder']};
+  const b='luxara'+Date.now();
+  const body=`--${b}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(meta)}\r\n--${b}\r\nContent-Type: application/json\r\n\r\n${content}\r\n--${b}--`;
+  const url=DRIVE.fileId
+    ?`https://www.googleapis.com/upload/drive/v3/files/${DRIVE.fileId}?uploadType=multipart`
+    :`https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart`;
+  const r=await fetch(url,{method:DRIVE.fileId?'PATCH':'POST',headers:{Authorization:'Bearer '+token,'Content-Type':`multipart/related; boundary=${b}`},body});
+  if(!r.ok)throw new Error('upload '+r.status);
+  const j=await r.json();if(j.id)DRIVE.fileId=j.id;return j;
+}
+async function driveBackup(interactive){
+  if(DRIVE.busy||!settings.clientId)return false;
+  if(!DRIVE.ready)initDrive();
+  DRIVE.busy=true;updateDriveUI('Backup u toku…');
+  try{
+    const token=await getToken(interactive);
+    await driveUpload(token);
+    settings.lastBackup=new Date().toISOString();saveSettings();
+    DRIVE.busy=false;updateDriveUI();
+    return true;
+  }catch(e){
+    DRIVE.busy=false;updateDriveUI();
+    if(interactive)alert('Backup nije uspeo. Proveri Client ID i internet vezu.\n('+e+')');
+    return false;
+  }
+}
+async function driveRestore(){
+  if(!settings.clientId)return alert('Prvo unesi Google Client ID.');
+  if(!DRIVE.ready)initDrive();
+  DRIVE.busy=true;updateDriveUI('Učitavanje…');
+  try{
+    const token=await getToken(true);
+    const fileId=await driveFindFile(token);
+    if(!fileId){DRIVE.busy=false;updateDriveUI();return alert('Nema sačuvanog backup-a na Drive-u.')}
+    const r=await fetch(`https://www.googleapis.com/drive/v3/files/${fileId}?alt=media`,{headers:{Authorization:'Bearer '+token}});
+    if(!r.ok)throw new Error('download '+r.status);
+    const d=await r.json();
+    DRIVE.fileId=fileId;DRIVE.busy=false;updateDriveUI();
+    if(d&&(d.pergole||d.stakla)){
+      if(confirm(`Vratiti sa Drive-a: ${(d.pergole||[]).length} pergola, ${(d.stakla||[]).length} stakala? Trenutni podaci biće zamenjeni.`)){
+        S.data={pergole:d.pergole||[],stakla:d.stakla||[]};localStorage.setItem(STORAGE_KEY,JSON.stringify(S.data));render();
+      }
+    }else alert('Backup fajl je neispravan.');
+  }catch(e){DRIVE.busy=false;updateDriveUI();alert('Vraćanje nije uspelo.\n('+e+')')}
+}
+function updateDriveUI(msg){
+  const el=document.getElementById('drive-status');if(!el)return;
+  if(msg){el.innerHTML=`<span class="dot" style="background:var(--amber)"></span>${esc(msg)}`;return}
+  if(!settings.clientId){el.innerHTML=`<span class="dot" style="background:var(--text3)"></span>Nije podešeno`;}
+  else if(settings.lastBackup){el.innerHTML=`<span class="dot" style="background:var(--green)"></span>Poslednji backup: ${esc(fmtDT(settings.lastBackup))}`;}
+  else{el.innerHTML=`<span class="dot" style="background:var(--amber)"></span>Povezano, još bez backup-a`;}
+}
+const fmtDT=iso=>{try{return new Date(iso).toLocaleString('sr-RS',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}catch(e){return '—'}};
 
 function newSubPergola(){return{id:Date.now()+Math.random(),model:'',sirina:'',dubina:'',zadnja:'',prednja:'',cerada:''}}
 function newSubStaklo(){return{id:Date.now()+Math.random(),model:'',sirina:'',visina:'',vrstaStakla:''}}
@@ -162,6 +280,7 @@ function renderProgressBar(proj){
 function render(){
   document.getElementById('app').innerHTML=renderHeader()+'<div class="content">'+renderContent()+'</div>';
   bind();
+  if(S.view==='settings')updateDriveUI();
 }
 function renderHeader(){
   const pL=(S.data.pergole||[]).length, sL=(S.data.stakla||[]).length;
@@ -172,12 +291,65 @@ function renderHeader(){
     <button class="nav-btn ${S.view==='list'?'active':''}" data-view="list">Kartice</button>
     <button class="nav-btn ${S.view==='table'?'active':''}" data-view="table">Tabela</button>
     <button class="btn-add" data-action="add">+ Novi</button>
+    <button class="nav-icon ${S.view==='settings'?'active':''}" data-action="settings" title="Podešavanja">⚙</button>
   </div></div>`;
 }
 function renderContent(){
+  if(S.view==='settings') return renderSettings();
   if(S.view==='form') return renderForm();
   if(S.view==='table') return renderTable()+renderCashFlow()+renderExport();
   return renderCards()+renderCashFlow()+renderExport();
+}
+
+function renderSettings(){
+  const connected=!!settings.clientId;
+  return `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <div style="font-size:16px;font-weight:700">Podešavanja</div>
+      <button class="form-back" data-action="back">← Nazad</button>
+    </div>
+
+    <div class="form-section">Auto-backup na Google Drive</div>
+    <div class="settings-card">
+      <div class="settings-row">
+        <span style="font-size:13px;color:var(--text2)">Status</span>
+        <span class="drive-status" id="drive-status"></span>
+      </div>
+      <div class="settings-row">
+        <span style="font-size:13px;color:var(--text2)">Automatski backup</span>
+        <label class="toggle"><input type="checkbox" id="auto-toggle" ${settings.autoBackup?'checked':''}><span class="toggle-slider"></span></label>
+      </div>
+      <div style="padding-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn-primary" data-action="backup-now" ${connected?'':'disabled style="opacity:.4"'}>☁️ Backup odmah</button>
+        <button class="btn-secondary" data-action="restore" ${connected?'':'disabled style="opacity:.4"'}>📥 Vrati sa Drive-a</button>
+      </div>
+    </div>
+
+    <div class="form-section">Google Client ID</div>
+    <div class="settings-card">
+      <div class="form-group">
+        <input id="client-id" value="${esc(settings.clientId)}" placeholder="xxxxx.apps.googleusercontent.com" autocomplete="off" autocapitalize="off" spellcheck="false">
+      </div>
+      <div style="display:flex;gap:8px">
+        <button class="btn-primary" data-action="save-client">Sačuvaj</button>
+        ${settings.clientId?'<button class="btn-secondary" data-action="disconnect">Prekini vezu</button>':''}
+      </div>
+      <div class="settings-hint">
+        Backup se čuva u skrivenom <b>app folderu</b> tvog Google Drive-a (ne zauzima vidljivi prostor).<br>
+        <b>Podešavanje (jednom):</b> u <a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener">Google Cloud Console</a> napravi OAuth Client ID (tip „Web application"), pod <i>Authorized JavaScript origins</i> dodaj adresu ove aplikacije, i nalepi Client ID ovde. Uputstvo je u README.
+      </div>
+    </div>
+
+    <div class="form-section">Lokalni backup</div>
+    <div class="settings-card">
+      <div class="export-bar" style="margin-top:0">
+        <button class="btn-export" data-action="export-csv">📥 CSV</button>
+        <button class="btn-export" data-action="export-json">💾 Backup fajl</button>
+        <button class="btn-export" data-action="import-json">📂 Import</button>
+        <button class="btn-export" data-action="reset" style="border-color:#7f1d1d;color:var(--red)">🗑 Reset</button>
+      </div>
+      <input type="file" id="import-file" accept=".json" style="display:none">
+    </div>`;
 }
 function badge(s){return `<span class="badge badge-${STATUS_CLASS[s]||'ponuda'}">${s}</span>`}
 
@@ -409,6 +581,21 @@ function bind(){
     const p=S.data[S.tab].find(i=>i.id===S.editId);if(p){p.status=el.dataset.status;save();render()}
   }});
 
+  // Settings
+  document.querySelectorAll('[data-action="settings"]').forEach(el=>{el.onclick=()=>{S.view='settings';S.editId=null;render()}});
+  document.querySelectorAll('[data-action="save-client"]').forEach(el=>{el.onclick=()=>{
+    const v=(document.getElementById('client-id').value||'').trim();
+    settings.clientId=v;saveSettings();DRIVE.ready=false;DRIVE.token=null;DRIVE.fileId=null;initDrive();render();
+  }});
+  document.querySelectorAll('[data-action="disconnect"]').forEach(el=>{el.onclick=()=>{
+    if(!confirm('Prekinuti vezu sa Google Drive-om? Backup fajl ostaje na Drive-u.'))return;
+    settings.clientId='';settings.lastBackup='';saveSettings();
+    DRIVE.ready=false;DRIVE.token=null;DRIVE.fileId=null;render();
+  }});
+  document.querySelectorAll('[data-action="backup-now"]').forEach(el=>{el.onclick=()=>driveBackup(true)});
+  document.querySelectorAll('[data-action="restore"]').forEach(el=>{el.onclick=driveRestore});
+  const at=document.getElementById('auto-toggle');if(at)at.onchange=()=>{settings.autoBackup=at.checked;saveSettings()};
+
   // Export
   document.querySelectorAll('[data-action="export-csv"]').forEach(el=>{el.onclick=exportCSV});
   document.querySelectorAll('[data-action="export-json"]').forEach(el=>{el.onclick=exportJSON});
@@ -448,7 +635,8 @@ function importJSON(e){
 function resetData(){if(!confirm('Obrisati SVE podatke?'))return;if(!confirm('Poslednja šansa!')){return}S.data={pergole:[],stakla:[]};save();render()}
 function dl(c,n,t){const b=new Blob([c],{type:t}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=n;a.click();URL.revokeObjectURL(u)}
 
-load();render();
+load();loadSettings();render();
+initDrive();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
